@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flint: ask your documents, inside one browser tab</title>
+<meta name="description" content="Question answering over your own documents with every part written by hand: the search index, the code that runs the AI models, the PDF reader. No libraries, no server.">
+<meta property="og:title" content="Flint: ask your documents, inside one browser tab">
+<meta property="og:description" content="Every part is written by hand: the search index, the code that runs the AI models, the PDF reader. No libraries, no server.">
+<meta property="og:image" content="https://anshumann7773.github.io/flint-rag/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#14171b">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <section class="stage" id="stage" aria-label="Ask a question">
+    <canvas id="map" aria-label="Every shard is one passage of the documents. Passages about similar things stand close together."></canvas>
+    <div id="labels" aria-hidden="true"></div>
+    <div id="hint" hidden></div>
+    <header>
+      <a class="name" href="#stage"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M6 20 14 4l12 9-4 14-11 2z"/><path d="m14 4 1 14 11-5M15 18 11 29M15 18l7 9" class="edge"/></svg>Flint</a>
+      <nav><a href="#parts">The parts</a><a href="#numbers">The numbers</a><a href="https://github.com/anshumann7773/flint-rag">Code</a></nav>
+    </header>
+
+    <div class="sheet" id="sheet">
+      <div class="intro">
+        <h1>Ask your documents. Nothing leaves this tab.</h1>
+        <p>Flint searches, reads and answers on your own computer. The search index, the code that runs the AI models and the PDF reader are all written by hand, without a single library.</p>
+      </div>
+      <form id="form">
+        <label for="question" class="unseen">Your question</label>
+        <textarea id="question" rows="1" placeholder="Ask about the documents" enterkeyhint="send"></textarea>
+        <button type="submit" id="send">Ask</button>
+      </form>
+      <div id="result" aria-live="polite" hidden>
+        <p id="answer" class="answer"></p>
+        <div id="status" class="status"></div>
+        <ol id="passages" class="passages"></ol>
+      </div>
+      <div id="samples" class="samples"></div>
+      <div class="library">
+        <p id="library"></p>
+        <div class="buttons">
+          <button type="button" id="add">Use my own files</button>
+          <button type="button" id="back" hidden>Back to the example</button>
+          <button type="button" id="keep" hidden>Save this library</button>
+        </div>
+        <input type="file" id="files" multiple accept=".pdf,.txt,.md,.markdown,.csv,.flint,text/*" hidden>
+      </div>
+    </div>
+    <p class="legend" id="legend"></p>
+  </section>
+
+  <article>
+    <section id="parts">
+      <h2>What had to be written</h2>
+      <p>A tutorial would glue about ten libraries together at this point. Here is what stands in their place. The engine is one program of <span id="lines"></span> lines of Rust, and the browser downloads it as <span id="kilobytes"></span> KB.</p>
+      <div class="scroll"><table id="table"></table></div>
+    </section>
+
+    <section id="numbers">
+      <h2>Does it work as well as the real ones?</h2>
+      <div id="charts"></div>
+    </section>
+
+    <section>
+      <h2>What it can't do</h2>
+      <div id="limits"></div>
+    </section>
+  </article>
+</main>
+<footer>
+  <p>Made by <a href="https://github.com/anshumann7773">Anshuman Chavan</a>. The example library is 35 Wikipedia articles from the <a href="https://rajpurkar.github.io/SQuAD-explorer/">SQuAD 2.0</a> test set (CC BY-SA 4.0). Models: <a href="https://huggingface.co/BAAI/bge-small-en-v1.5">bge-small-en-v1.5</a>, <a href="https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2">ms-marco-MiniLM-L6-v2</a> and <a href="https://huggingface.co/Qwen/Qwen3-0.6B-GGUF">Qwen3 0.6B</a>.</p>
+</footer>
+</body>
+</html>
