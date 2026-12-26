@@ -1,0 +1,6 @@
+/target
+/models
+/data
+__pycache__
+web/models/*
+/web/*.wasm

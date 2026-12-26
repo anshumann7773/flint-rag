@@ -1,0 +1,3 @@
+# The arithmetic in src/simd.rs is chosen when the program is built, so build it for this machine.
+[target.'cfg(not(target_family = "wasm"))']
+rustflags = ["-C", "target-cpu=native"]

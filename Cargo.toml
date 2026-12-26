@@ -1,0 +1,32 @@
+[package]
+name = "flint"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Question answering over your own documents, with every part written by hand"
+default-run = "flint"
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+# Yes, this is empty. That is the point of the project.
+[dependencies]
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+debug = false
+panic = "abort"
+
+[profile.test]
+opt-level = 3
+
+[profile.web]
+inherits = "release"
+strip = true
+
+[lints.clippy]
+manual_clamp = "allow" # min and max can be vectorised, clamp can't
+needless_range_loop = "allow"
+should_implement_trait = "allow"
