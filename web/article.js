@@ -63,6 +63,7 @@ function searchChart(search) {
     ]
     for (const [label, value, other, who] of bars) panel.append(bar(label, value, other, who))
   }
+  box.append(make('p', 'Combining both searches isn’t always better. The money questions come from forums, where questions and answers share few words, so there the word search only gets in the way.', 'after'))
   return box
 }
 

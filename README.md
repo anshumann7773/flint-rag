@@ -40,17 +40,28 @@ others: [bge-small-en-v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) for s
 **Finding the right passage.** Public test sets from [BEIR](https://github.com/beir-cellar/beir), with questions Flint wasn't
 tuned on. The score is nDCG@10: 1 means that all the right passages come first.
 
-| | SciFact (300 scientific claims, 5,183 passages) | NFCorpus (323 health questions, 3,633 passages) |
-|---|--:|--:|
-| Words only | 0.677 | 0.321 |
-| *the same with the library bm25s* | *0.671* | *0.318* |
-| Meaning only | 0.712 | 0.343 |
-| *the published score of the same model* | *0.713* | *0.343* |
-| Both together | **0.732** | 0.363 |
-| Both, then re-ranked | 0.723 | **0.365** |
+| | SciFact (300 scientific claims, 5,183 passages) | NFCorpus (323 health questions, 3,633 passages) | FiQA (648 money questions, 57,638 passages) |
+|---|--:|--:|--:|
+| Words only | 0.677 | 0.321 | 0.236 |
+| *the same with the library bm25s* | *0.671* | *0.318* | *0.236* |
+| Meaning only | 0.712 | 0.343 | **0.402** |
+| *the published score of the same model* | *0.713* | *0.343* | *0.403* |
+| Both together | **0.732** | 0.363 | 0.362 |
+| Both, then re-ranked | 0.723 | **0.365** | 0.381 |
 
-The last step doesn't help everywhere. I kept it because people mostly ask for facts, and there it does: on 100 such questions
+Two results surprised me. Combining both searches isn't always better: in FiQA, questions and answers come from forums and share few
+words, so the word search only gets in the way. And re-ranking doesn't help everywhere. I kept it because people mostly ask for facts, and there it does: on 100 such questions
 used for tuning, the right passage came first 90 times instead of 79.
+
+**Searching the graph.** 57,638 passages, the same vectors and settings, one processor core:
+
+| Candidates kept | Flint finds | hnswlib finds | Flint, questions per second | hnswlib, questions per second |
+|--:|--:|--:|--:|--:|
+| 20 | 86.2% | 86.6% | 17,422 | 14,656 |
+| 64 (used by Flint) | 96.2% | 96.1% | 6,925 | 6,547 |
+| 200 | 99.3% | 99.2% | 2,633 | 2,403 |
+
+"Finds" is the share of the ten closest passages. Building the graph takes 19.7 seconds, and 20.3 with hnswlib.
 
 **Whole answers.** 200 questions that people wrote about 35 Wikipedia articles, and 100 trick questions which the articles
 can't answer ([SQuAD 2.0](https://rajpurkar.github.io/SQuAD-explorer/)). An answer counts as right only if it contains an
