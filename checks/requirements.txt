@@ -1,0 +1,12 @@
+bm25s==0.3.17
+hnswlib==0.8.0
+huggingface-hub==2.8.0
+numpy==2.5.5
+pdfminer.six==20260107
+pyarrow==27.0.0
+pypdf==7.4.2
+PyStemmer==3.2.1
+sentence-transformers==6.3.0
+tokenizers==0.23.3
+torch==2.16.0
+transformers==5.27.1

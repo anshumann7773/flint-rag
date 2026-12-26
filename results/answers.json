@@ -1,0 +1,34 @@
+{
+ "answerable": 200,
+ "tricks": 100,
+ "right passage among the four": 187,
+ "right passage first": 170,
+ "light on the answer": [
+  188,
+  217
+ ],
+ "light on the right passage": [
+  214,
+  217
+ ],
+ "rows": [
+  {
+   "label": "Model alone",
+   "right": 13,
+   "unsure": 0,
+   "wrong": 187
+  },
+  {
+   "label": "Model with Flint",
+   "right": 114,
+   "unsure": 30,
+   "wrong": 56
+  },
+  {
+   "label": "Flint, trick questions",
+   "right": 0,
+   "unsure": 40,
+   "wrong": 60
+  }
+ ]
+}

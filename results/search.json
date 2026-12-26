@@ -1,0 +1,26 @@
+{
+  "nfcorpus": {
+    "passages": 3633,
+    "questions": 323,
+    "ndcg@10": {
+      "words": 0.3206,
+      "words, bm25s": 0.3176,
+      "meaning": 0.3431,
+      "both": 0.3629,
+      "judge alone": 0.363,
+      "all three": 0.3651
+    }
+  },
+  "scifact": {
+    "passages": 5183,
+    "questions": 300,
+    "ndcg@10": {
+      "words": 0.6769,
+      "words, bm25s": 0.6713,
+      "meaning": 0.7115,
+      "both": 0.7315,
+      "judge alone": 0.7015,
+      "all three": 0.7226
+    }
+  }
+}
