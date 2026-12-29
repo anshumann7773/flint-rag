@@ -146,6 +146,6 @@ Settings were chosen on other questions than the ones reported here (`checks/sea
 | [`src/pdf/`](src/pdf) | getting text out of a PDF |
 | [`src/rag.rs`](src/rag.rs) | how the parts work together |
 
-I built this project with the help of an AI coding assistant.
+Built with help from AI tools.
 
 MIT licence. The example library is made of Wikipedia articles from SQuAD 2.0 (CC BY-SA 4.0). The typefaces are Archivo and Newsreader (SIL Open Font License).
