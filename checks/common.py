@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent.parent
 DATA = ROOT / "data"
 MODELS = ROOT / "models"
+DATA.mkdir(exist_ok=True)
 
 
 def download(repo, name, kind=None):

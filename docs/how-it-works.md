@@ -45,7 +45,7 @@ trained so that texts with a similar meaning get similar numbers. "How much is t
 900 euros a month" share no word, but their vectors point in nearly the same direction.
 
 The model is `bge-small-en-v1.5`, a BERT with 12 layers. Its trained weights are public. The program that runs
-them is what I wrote.
+them is part of Flint.
 
 ## 4. Finding the closest vectors
 

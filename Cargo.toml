@@ -3,7 +3,7 @@ name = "flint"
 version = "0.1.0"
 edition = "2024"
 license = "MIT"
-description = "Question answering over your own documents, with every part written by hand"
+description = "Question answering over your own documents, with every part built from scratch"
 default-run = "flint"
 
 [lib]

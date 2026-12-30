@@ -6,7 +6,7 @@ import torch
 from sentence_transformers import CrossEncoder, SentenceTransformer
 from transformers import AutoTokenizer, Qwen3ForCausalLM
 
-from common import check, dataset, download
+from common import MODELS, check, dataset
 
 data = dataset("scifact")
 texts = data["texts"][:256]
@@ -26,6 +26,8 @@ model = Qwen3ForCausalLM.from_pretrained("Qwen/Qwen3-0.6B", dtype=torch.float32)
 with torch.no_grad():
     theirs = np.stack([model(torch.tensor([l])).logits[0, -1].numpy() for l in lists])
 for file in ("qwen3-0.6b-q8.gguf", "qwen3-0.6b-q4.gguf"):
+    if not (MODELS / file).exists():  # get_models.sh only gets the first one
+        continue
     ours = np.frombuffer(check("next", file, lists), "<f4").reshape(len(lists), -1)[:, : theirs.shape[1]]
     same = (ours.argmax(1) == theirs.argmax(1)).sum()
     r = np.mean([np.corrcoef(a, b)[0, 1] for a, b in zip(ours, theirs)])

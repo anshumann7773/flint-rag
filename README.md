@@ -1,6 +1,6 @@
 # Flint
 
-**Ask your own documents, inside one browser tab. Every part is written by hand, and the list of dependencies is empty.**
+**Ask your own documents, inside one browser tab. Every part is built from scratch, and the list of dependencies is empty.**
 
 [**Try it in your browser**](https://anshumann7773.github.io/flint-rag/) · [How it works](docs/how-it-works.md)
 
@@ -12,7 +12,7 @@ your files can't leave the tab.
 
 This is called RAG, retrieval-augmented generation: look something up first, then answer. It is how most companies connect
 a language model to their own documents. The usual way to build it is to connect about ten libraries. I wanted to
-know what is inside them, so I wrote those parts myself:
+know what is inside them, so this project builds those parts itself:
 
 ```toml
 # Yes, this is empty. That is the point of the project.
@@ -21,9 +21,9 @@ know what is inside them, so I wrote those parts myself:
 
 | Written here | Usually comes from | Lines | How I know it works |
 |---|---|--:|---|
-| Cutting text into word pieces | tokenizers | 212 | the same pieces as Hugging Face for 66,454 (BERT) and 66,455 (Qwen3) of 66,461 texts |
+| Cutting text into word pieces | tokenizers | 212 | the same pieces as Hugging Face for 66,456 (BERT) and 66,455 (Qwen3) of 66,461 texts |
 | The two search models | PyTorch, sentence-transformers | 160 | vectors agree with PyTorch's: cosine 0.9999 on average |
-| The language model | llama.cpp, Ollama | 174 | the same next word as PyTorch in 24 of 24 texts |
+| The language model | llama.cpp, Ollama | 174 | the same next word as PyTorch in 23 of 24 texts, and the last one is nearly a tie |
 | Fast arithmetic on several cores | ggml, OpenBLAS | 545 | every processor version is tested against a plain loop |
 | Reading model files | safetensors, gguf | 549 | opens the published files, survives damaged ones |
 | The graph for searching by meaning | hnswlib, FAISS, a vector database | 227 | as exact as hnswlib at the same settings, and as fast |
